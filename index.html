@@ -638,6 +638,7 @@ ym(YM_ID,"init",{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",accu
   // Цели дочитывания 25/50/75/100, каждая один раз
   var marks = [25, 50, 75, 100], done = {};
   function onScroll() {
+    if (window.__midJump) return; // после прыжка ранней кнопкой дочитывание не засчитываем
     var d = document.documentElement;
     var max = d.scrollHeight - d.clientHeight;
     var pct = max > 0 ? (window.pageYOffset || d.scrollTop) / max * 100 : 100;
@@ -657,7 +658,7 @@ ym(YM_ID,"init",{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",accu
 /* Цель Метрики mid_cta: нажатие ранней кнопки, которая ведет к блоку записи */
 (function(){var sent=false;
 document.querySelectorAll('a[href="#zapis"],a[href="#final-booking"],a[href="#diagnostic-booking"]').forEach(function(a){
-  a.addEventListener("click",function(){if(sent)return;sent=true;
+  a.addEventListener("click",function(){window.__midJump=true;if(sent)return;sent=true;
     try{if(window.ym)ym(YM_ID,"reachGoal","mid_cta");}catch(e){}
     try{if(window.clarity)clarity("event","mid_cta");}catch(e){}
   });});})();
